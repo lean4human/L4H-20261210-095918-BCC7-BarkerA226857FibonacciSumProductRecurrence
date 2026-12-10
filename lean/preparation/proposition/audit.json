@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both initial indices zero and one are present, and the first recursion instance starts at k = 0 and gives F_2 = 1.",
+      "clause": "fibonacci-sequence",
+      "conclusion": "Every Fibonacci value used in either representation belongs to the same sequence with the prescribed initial values and recursion.",
+      "definitions": "Mathlib’s Nat.fib has initial values zero and one and satisfies the Fibonacci recurrence with the two immediately preceding terms.",
+      "dependencies": "The import Mathlib.Data.Nat.Fib.Basic provides Nat.fib, which the target uses directly in both membership representations.",
+      "hypotheses": "The standard Fibonacci definition applies to all natural indices, including zero, without any restriction to positive indices.",
+      "nonvacuity": "The two initial values and the recurrence specify the sequence at all natural indices, including the zero value used for the first member.",
+      "quantifiers": "The indexing variable k ranges over every nonnegative integer, corresponding to the natural-number argument of Nat.fib.",
+      "scope_and_credit": "The initial values and recursion unpack the standard Fibonacci numbers used in the OEIS entry. Barker’s dated claim concerns the resulting sequence recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The member zero is allowed, as a sum using two zero Fibonacci values and as a product using a zero Fibonacci factor.",
+      "clause": "common-membership",
+      "conclusion": "A value is selected for enumeration precisely when it has both of the representations specified by the OEIS entry name.",
+      "definitions": "The conjunction in mem takes the intersection of the natural numbers representable as a Fibonacci sum and those representable as a Fibonacci product.",
+      "dependencies": "The definition uses Nat.fib with ordinary addition, multiplication and equality on the natural numbers, and passes the resulting predicate to Nat.nth.",
+      "hypotheses": "Each represented value must satisfy both equalities and each of the four indices takes values in the natural numbers.",
+      "nonvacuity": "The displayed member 26 gives the same value as 5 + 21 and 2 times 13 in the original entry’s worked example.",
+      "quantifiers": "For a value x in the naturals, two existential sum witnesses and two existential product witnesses must all exist.",
+      "scope_and_credit": "A226857 NAME specifies this intersection and the AUTHOR line credits Alonso del Arte with the sequence entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Witness indices can be zero, the two witnesses for a representation can coincide, and the same index can occur in the other representation.",
+      "clause": "independent-witnesses",
+      "conclusion": "The Lean membership predicate uses exactly the freedom of representation described in the frozen English and Chinese assumptions.",
+      "definitions": "The sum witnesses occur only in Nat.fib i + Nat.fib j and the product witnesses occur only in Nat.fib r * Nat.fib s.",
+      "dependencies": "The four natural-number binders and the two equalities in the local predicate express these assumptions without a separate witness-selection premise.",
+      "hypotheses": "There is no inequality or distinctness premise on the witness indices, so equal addends and equal factors are both permitted.",
+      "nonvacuity": "The zero member can use index zero in all four witness positions, giving an explicit example with equal addends and factors.",
+      "quantifiers": "The four witnesses are independently existentially quantified as i, j, r and s, with each of the four binders typed as a natural number.",
+      "scope_and_credit": "The frozen assumptions spell out the ordinary reading of the two representations in the NAME and EXAMPLE fields of A226857.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the argument of Nat.nth is zero. At the first recurrence step the positions are thirteen, ten and seven, so each n - 1 conversion is valid.",
+      "clause": "one-based-enumeration",
+      "conclusion": "The first listed value is the least qualifying natural, zero, and the nth term agrees with the frozen increasing sequence description.",
+      "definitions": "Nat.nth mem enumerates distinct qualifying naturals in increasing order from position zero. The argument n - 1 implements OEIS indexing.",
+      "dependencies": "Mathlib.Data.Nat.Nth provides Nat.nth. The frozen target passes it the same predicate and index conversion as the fixed upstream declaration.",
+      "hypotheses": "The enumeration uses membership in the common sum-product set. It does not count multiple representations as separate entries.",
+      "nonvacuity": "Zero is a member and every Fibonacci value belongs via addition of zero and multiplication by one. The pinned proof establishes infinitude at lines 360–366.",
+      "quantifiers": "The sequence positions used by the source are positive integers. All positions referred to by the universally quantified recurrence are positive.",
+      "scope_and_credit": "OEIS OFFSET gives the starting index as one and the first displayed term is zero. This clause records the indexing of the Alonso del Arte entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index twelve is excluded and index thirteen is included. The displayed sequence even gives a(12) = 15 and a(9) + a(6) = 14.",
+      "clause": "recurrence",
+      "conclusion": "The equation has a(n) on the left and the sum of the terms at positions n - 3 and n - 6 on the right, in the positive proof direction.",
+      "definitions": "Each occurrence of a in the equation uses the same increasing enumeration with the one-based index conversion.",
+      "dependencies": "The equation uses the locally defined enumeration and natural-number arithmetic. The cited barker_a226857 theorem has this exact body after unfolding the two local definitions.",
+      "hypotheses": "The only conditional premise in the proposition is 12 < n, and each of the three indices is positive when that premise holds.",
+      "nonvacuity": "For example, thirteen satisfies the strict cutoff and the source gives its value as sixteen, with the predecessor values ten and six.",
+      "quantifiers": "The Lean universal binder covers every natural n, with the implication imposing exactly the range n > 12 from Barker’s FORMULA line.",
+      "scope_and_credit": "Colin Barker signed the first FORMULA line on 9 November 2014. The fixed TrureTuring declaration proves this recurrence for every index in the stated range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1256d351dd557034a7123bd6c69e72b338a8989c40409282ade9f4910c95b826",
+  "repository": "lean4human/L4H-20261210-095918-BCC7-BarkerA226857FibonacciSumProductRecurrence",
+  "reviewer_operation": "site-review-ugxdf4_ywWjiNSiGfxZfAim7t8rx0St35YbyRfQrgSA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen original statement defines the Fibonacci sequence, the two simultaneous membership representations, and the increasing sequence starting at a(1)=0. Its assumptions explicitly permit independent natural-number witnesses and equal summands or factors. The final clause covers every natural n greater than twelve and asserts Barker’s exact equality. These clauses capture the A226857 NAME, OFFSET, initial value and first FORMULA line. The empirical generating function specifies the same recurrence with the displayed initial terms, and the COMMENTS are asserted membership observations.",
+  "source_digest": "56aacfad0719e9c3ad8655453c412157cec7940219fff68b5ad084c7fd1a9027",
+  "target_id": "proposition"
+}

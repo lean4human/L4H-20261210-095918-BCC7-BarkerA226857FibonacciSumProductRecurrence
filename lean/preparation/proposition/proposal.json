@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F_0=0$, $F_1=1$, and $F_{k+2}=F_{k+1}+F_k$ for every nonnegative integer $k$.",
+      "id": "fibonacci-sequence",
+      "lean_fragment": "import Mathlib.Data.Nat.Fib.Basic",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "List in increasing order the nonnegative integers that can be written both as a sum of two Fibonacci numbers and as a product of two Fibonacci numbers.",
+      "id": "common-membership",
+      "lean_fragment": "  let mem (x : ℕ) : Prop :=\n    (∃ i j : ℕ, x = Nat.fib i + Nat.fib j) ∧\n      (∃ r s : ℕ, x = Nat.fib r * Nat.fib s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The four Fibonacci indices in the two representations range independently over the nonnegative integers. Equal summands and equal factors are allowed.",
+      "id": "independent-witnesses",
+      "lean_fragment": "(∃ i j : ℕ, x = Nat.fib i + Nat.fib j) ∧\n      (∃ r s : ℕ, x = Nat.fib r * Nat.fib s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $a(n)$ for the $n$th term, starting at $a(1)=0$.",
+      "id": "one-based-enumeration",
+      "lean_fragment": "let a (n : ℕ) : ℕ := Nat.nth mem (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Barker’s conjecture that for every natural number $n>12$,\n$$\na(n)=a(n-3)+a(n-6).\n$$",
+      "id": "recurrence",
+      "lean_fragment": "∀ n : ℕ, 12 < n → a n = a (n - 3) + a (n - 6)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c05bca0dd68481691b67600ce7d642e72fbfd6e3",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target specifies the two representations using independent natural Fibonacci indices, enumerates the resulting set with one-based indexing, and states the recurrence at every natural index greater than twelve.",
+      "credit": "Colin Barker proposed the recurrence in the first FORMULA line of OEIS A226857 on 9 November 2014. Alonso del Arte created the sequence entry on 19 June 2013. The pinned TrureTuring declaration barker_a226857 supplies a proof for the full recurrence.",
+      "motivation": "Barker’s recurrence would determine every later term from the first twelve. Beyond those initial terms, each of the three index classes modulo 3 follows a Fibonacci recurrence.",
+      "statement": "Let $F_0=0$, $F_1=1$, and $F_{k+2}=F_{k+1}+F_k$ for every nonnegative integer $k$. List in increasing order the nonnegative integers that can be written both as a sum of two Fibonacci numbers and as a product of two Fibonacci numbers. Write $a(n)$ for the $n$th term, starting at $a(1)=0$.\n\nProve Barker’s conjecture that for every natural number $n>12$,\n$$\na(n)=a(n-3)+a(n-6).\n$$",
+      "title": "Barker’s conjecture on the Fibonacci sum-product recurrence for OEIS A226857"
+    },
+    "zh": {
+      "contribution": "Lean 目标用各自独立的自然数下标表达斐波那契数的和式与积式，将满足两种表示的整数从第 1 项开始递增编号，并陈述所有大于 12 的自然数下标处的递推等式。",
+      "credit": "Colin Barker 于 2014 年 11 月 9 日在 OEIS A226857 的 FORMULA 栏第一行提出递推猜想。Alonso del Arte 于 2013 年 6 月 19 日建立数列条目。固定版本的 TrureTuring 声明 barker_a226857 给出了完整递推的证明。",
+      "motivation": "这条递推可由前十二项确定其余各项。超过初始项后，按下标模 3 分出的每类子序列都满足斐波那契递推。",
+      "statement": "设 $F_0=0$，$F_1=1$，且对每个非负整数 $k$，有 $F_{k+2}=F_{k+1}+F_k$。将既能写成两个斐波那契数之和、又能写成两个斐波那契数之积的所有非负整数按严格递增顺序排列，记第 $n$ 项为 $a(n)$，其中 $a(1)=0$。\n\n证明巴克的猜想。对每个满足 $n>12$ 的自然数 $n$，有\n$$\na(n)=a(n-3)+a(n-6).\n$$",
+      "title": "巴克关于 OEIS A226857 斐波那契数和积数列的递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-095918-BCC7-BarkerA226857FibonacciSumProductRecurrence",
+  "review_scope": {
+    "boundary_cases": "The first listed value is zero. The first tested recurrence index is thirteen, whose predecessor indices are ten and seven. All three arguments passed to the one-based enumeration remain positive throughout the quantified range.",
+    "correspondence": {
+      "conclusion": "The positive assertion is the equality of a(n) with the sum of a(n-3) and a(n-6) for every natural n above twelve.",
+      "correspondence": "The local predicate and enumeration agree with the frozen prose and OEIS conventions. Passing n - 1 to the zero-based Mathlib enumeration implements the source’s first index of one.",
+      "definitions": "Nat.fib supplies the Fibonacci sequence beginning with zero and one. The conjunction of the two existential formulas defines membership, and Nat.nth enumerates its distinct members in increasing order.",
+      "hypotheses": "The four witness indices range independently over the naturals and repeated values are allowed. The sole cutoff for the recurrence is the strict condition that n exceeds twelve.",
+      "reviewer": "site-review-ugxdf4_ywWjiNSiGfxZfAim7t8rx0St35YbyRfQrgSA",
+      "scope": "The target records Barker’s dated recurrence conjecture. The same entry gives an equivalent empirical generating function once the initial terms are supplied, and records two membership observations as comments.",
+      "source_statement": "OEIS A226857 NAME specifies the intersection of the two representation sets. OFFSET and the first displayed term fix the indexing, and Barker’s first FORMULA line asks for the recurrence at every index above twelve."
+    },
+    "dependencies": "The frozen target imports Mathlib.Data.Nat.Fib.Basic and Mathlib.Data.Nat.Nth. It uses the standard Fibonacci function and increasing enumeration, with no additional premises supplied by the formal proof.",
+    "domains": "Fibonacci indices, represented values, and sequence indices are natural numbers. Both representations range over the same natural-valued Fibonacci sequence and the sequence is enumerated from index one.",
+    "nonvacuity": "The allowed indices for the recurrence include thirteen and all greater naturals. Zero belongs to the sequence using the zero Fibonacci value, and the fixed upstream enumeration establishes that the membership set is infinite.",
+    "preparer": "site-publication-c05bca0dd68481691b67600ce7d642e72fbfd6e3",
+    "reviewer": "site-review-ugxdf4_ywWjiNSiGfxZfAim7t8rx0St35YbyRfQrgSA",
+    "source_sha256": "56aacfad0719e9c3ad8655453c412157cec7940219fff68b5ad084c7fd1a9027",
+    "target_digest": "5d631c8829b78a41847d5612cb17c453631d302828aa74e834125467c6021d21"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Barker"
+    ],
+    "locator": "A226857, FORMULA, first line, “Conjecture: a(n) = a(n-3)+a(n-6) for n>12.” The entry name defines membership and OFFSET gives the starting index.",
+    "path": "README.md",
+    "prior_credit": "Alonso del Arte created A226857 in 2013. Colin Barker proposed the recurrence on 9 November 2014. The cited fixed TrureTuring declaration proves the recurrence at every index above 12 for the same sequence.",
+    "revision": "c05bca0dd68481691b67600ce7d642e72fbfd6e3",
+    "sha256": "56aacfad0719e9c3ad8655453c412157cec7940219fff68b5ad084c7fd1a9027"
+  },
+  "source_digest": "56aacfad0719e9c3ad8655453c412157cec7940219fff68b5ad084c7fd1a9027",
+  "sources": {
+    "README.md": {
+      "sha256": "56aacfad0719e9c3ad8655453c412157cec7940219fff68b5ad084c7fd1a9027"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Fib.Basic\nimport Mathlib.Data.Nat.Nth\n\ndef wishpool_target_prop : Prop :=\n  let mem (x : ℕ) : Prop :=\n    (∃ i j : ℕ, x = Nat.fib i + Nat.fib j) ∧\n      (∃ r s : ℕ, x = Nat.fib r * Nat.fib s)\n  let a (n : ℕ) : ℕ := Nat.nth mem (n - 1)\n  ∀ n : ℕ, 12 < n → a n = a (n - 3) + a (n - 6)\n",
+    "state": "preparing",
+    "target_digest": "5d631c8829b78a41847d5612cb17c453631d302828aa74e834125467c6021d21"
+  },
+  "target_id": "proposition"
+}
