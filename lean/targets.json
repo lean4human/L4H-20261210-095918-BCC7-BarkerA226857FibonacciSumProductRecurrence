@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-095918-BCC7-BarkerA226857FibonacciSumProductRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F_0=0$, $F_1=1$, and $F_{k+2}=F_{k+1}+F_k$ for every nonnegative integer $k$. List in increasing order the nonnegative integers that can be written both as a sum of two Fibonacci numbers and as a product of two Fibonacci numbers. Write $a(n)$ for the $n$th term, starting at $a(1)=0$.\n\nProve Barker’s conjecture that for every natural number $n>12$,\n$$\na(n)=a(n-3)+a(n-6).\n$$",
+          "title": "Barker’s conjecture on the Fibonacci sum-product recurrence for OEIS A226857",
+          "value": "The recurrence determines all later terms from the first twelve and gives a Fibonacci recursion in each of the three index classes modulo 3."
+        },
+        "zh": {
+          "statement": "设 $F_0=0$，$F_1=1$，且对每个非负整数 $k$，有 $F_{k+2}=F_{k+1}+F_k$。将既能写成两个斐波那契数之和、又能写成两个斐波那契数之积的所有非负整数按严格递增顺序排列，记第 $n$ 项为 $a(n)$，其中 $a(1)=0$。\n\n证明巴克的猜想。对每个满足 $n>12$ 的自然数 $n$，有\n$$\na(n)=a(n-3)+a(n-6).\n$$",
+          "title": "巴克关于 OEIS A226857 斐波那契数和积数列的递推猜想",
+          "value": "递推式由前十二项确定其余各项，并使下标模 3 的每个子序列均满足斐波那契递推。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Colin Barker"
+        ],
+        "locator": "A226857, FORMULA, first line, “Conjecture: a(n) = a(n-3)+a(n-6) for n>12.” The entry name defines membership and OFFSET gives the starting index.",
+        "path": "README.md",
+        "prior_credit": "Alonso del Arte created A226857 in 2013. Colin Barker proposed the recurrence on 9 November 2014. The cited fixed TrureTuring declaration proves the recurrence at every index above 12 for the same sequence.",
+        "revision": "c05bca0dd68481691b67600ce7d642e72fbfd6e3",
+        "sha256": "56aacfad0719e9c3ad8655453c412157cec7940219fff68b5ad084c7fd1a9027"
+      },
+      "state": "preparing",
+      "target_digest": "5d631c8829b78a41847d5612cb17c453631d302828aa74e834125467c6021d21"
+    }
+  }
 }
