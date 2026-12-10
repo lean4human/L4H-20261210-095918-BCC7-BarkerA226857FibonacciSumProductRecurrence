@@ -24,6 +24,30 @@
           "value": "递推式由前十二项确定其余各项，并使下标模 3 的每个子序列均满足斐波那契递推。"
         }
       },
+      "review": {
+        "boundary_cases": "The first listed value is zero. The first tested recurrence index is thirteen, whose predecessor indices are ten and seven. All three arguments passed to the one-based enumeration remain positive throughout the quantified range.",
+        "correspondence": {
+          "conclusion": "The positive assertion is the equality of a(n) with the sum of a(n-3) and a(n-6) for every natural n above twelve.",
+          "correspondence": "The local predicate and enumeration agree with the frozen prose and OEIS conventions. Passing n - 1 to the zero-based Mathlib enumeration implements the source’s first index of one.",
+          "definitions": "Nat.fib supplies the Fibonacci sequence beginning with zero and one. The conjunction of the two existential formulas defines membership, and Nat.nth enumerates its distinct members in increasing order.",
+          "hypotheses": "The four witness indices range independently over the naturals and repeated values are allowed. The sole cutoff for the recurrence is the strict condition that n exceeds twelve.",
+          "reviewer": "site-review-ugxdf4_ywWjiNSiGfxZfAim7t8rx0St35YbyRfQrgSA",
+          "scope": "The target records Barker’s dated recurrence conjecture. The same entry gives an equivalent empirical generating function once the initial terms are supplied, and records two membership observations as comments.",
+          "source_statement": "OEIS A226857 NAME specifies the intersection of the two representation sets. OFFSET and the first displayed term fix the indexing, and Barker’s first FORMULA line asks for the recurrence at every index above twelve."
+        },
+        "dependencies": "The frozen target imports Mathlib.Data.Nat.Fib.Basic and Mathlib.Data.Nat.Nth. It uses the standard Fibonacci function and increasing enumeration, with no additional premises supplied by the formal proof.",
+        "domains": "Fibonacci indices, represented values, and sequence indices are natural numbers. Both representations range over the same natural-valued Fibonacci sequence and the sequence is enumerated from index one.",
+        "evidence": {
+          "audit_sha256": "cd8568b8c5b9bf96311f0fc56b11d0ca03fac04c067db722d812b8e2eb3710ff",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1256d351dd557034a7123bd6c69e72b338a8989c40409282ade9f4910c95b826"
+        },
+        "nonvacuity": "The allowed indices for the recurrence include thirteen and all greater naturals. Zero belongs to the sequence using the zero Fibonacci value, and the fixed upstream enumeration establishes that the membership set is infinite.",
+        "preparer": "site-publication-c05bca0dd68481691b67600ce7d642e72fbfd6e3",
+        "reviewer": "site-review-ugxdf4_ywWjiNSiGfxZfAim7t8rx0St35YbyRfQrgSA",
+        "source_sha256": "56aacfad0719e9c3ad8655453c412157cec7940219fff68b5ad084c7fd1a9027",
+        "target_digest": "5d631c8829b78a41847d5612cb17c453631d302828aa74e834125467c6021d21"
+      },
       "source": {
         "authors": [
           "Colin Barker"
@@ -34,7 +58,7 @@
         "revision": "c05bca0dd68481691b67600ce7d642e72fbfd6e3",
         "sha256": "56aacfad0719e9c3ad8655453c412157cec7940219fff68b5ad084c7fd1a9027"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5d631c8829b78a41847d5612cb17c453631d302828aa74e834125467c6021d21"
     }
   }
